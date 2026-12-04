@@ -13,19 +13,19 @@ export default async function AdminUsersPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Manage User</h1>
-          <p className="text-sm text-gray-500 mt-1">{data.length} user terdaftar</p>
+          <h1 className="text-2xl font-bold text-ink">Manage User</h1>
+          <p className="text-sm text-muted mt-1">{data.length} user terdaftar</p>
         </div>
-        <Link href="/admin/users/tambah" className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors">
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
+        <Link href="/admin/users/tambah" className="flex items-center gap-2 px-4 py-2 bg-brand hover:bg-brand-deep text-brand-ink text-sm font-medium rounded-lg transition-colors">
+          <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
           Tambah User
         </Link>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-paper rounded-xl shadow-card border border-rule overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-gray-50 text-left text-gray-500 border-b border-gray-100">
+            <tr className="bg-paper-2 text-left text-muted border-b border-rule">
               <th className="px-6 py-3 font-medium">No</th>
               <th className="px-6 py-3 font-medium">Nama</th>
               <th className="px-6 py-3 font-medium">Email</th>
@@ -34,28 +34,28 @@ export default async function AdminUsersPage() {
               <th className="px-6 py-3 font-medium">Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-rule">
             {data.length === 0 && (
-              <tr><td colSpan={6} className="px-6 py-10 text-center text-gray-400">Belum ada user</td></tr>
+              <tr><td colSpan={6} className="px-6 py-10 text-center text-muted">Belum ada user</td></tr>
             )}
             {data.map((item, i) => (
-              <tr key={item.id} className="hover:bg-gray-50">
-                <td className="px-6 py-4 text-gray-400">{i + 1}</td>
-                <td className="px-6 py-4 font-medium text-gray-800">{item.nama}</td>
-                <td className="px-6 py-4 text-gray-500">{item.email}</td>
+              <tr key={item.id} className="hover:bg-paper-2">
+                <td className="px-6 py-4 text-muted">{i + 1}</td>
+                <td className="px-6 py-4 font-medium text-ink">{item.nama}</td>
+                <td className="px-6 py-4 text-muted">{item.email}</td>
                 <td className="px-6 py-4">
                   <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${
-                    item.role === 'admin' ? 'bg-purple-50 text-purple-700' : 'bg-blue-50 text-blue-700'
+                    item.role === 'admin' ? 'bg-purple-50 text-purple-700' : 'bg-paper-2 text-brand-deep'
                   }`}>
                     {item.role}
                   </span>
                 </td>
-                <td className="px-6 py-4 text-gray-400 text-xs">
+                <td className="px-6 py-4 text-muted text-xs">
                   {item.created_at ? new Date(item.created_at).toLocaleDateString('id-ID') : '-'}
                 </td>
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
-                    <Link href={`/admin/users/${item.id}/edit`} className="text-blue-600 hover:text-blue-800 font-medium">Edit</Link>
+                    <Link href={`/admin/users/${item.id}/edit`} className="text-brand hover:text-brand-deep font-medium">Edit</Link>
                     <DeleteButton id={item.id} apiPath="/api/users" />
                   </div>
                 </td>

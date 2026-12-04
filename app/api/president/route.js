@@ -1,18 +1,14 @@
 import { getPresidentData, createPresident } from '../../../lib/data/president';
+import { requireAuth, unauthorized } from '../../../lib/auth';
 
 export async function GET() {
-  const data = await getPresidentData();
-  return Response.json(data);
+  return Response.json(await getPresidentData());
 }
 
 export async function POST(request) {
-  const body = await request.json();
-  const { nama, gelar_jabatan, masa_jabatan, foto, motto, visi } = body;
-
-  if (!nama) {
-    return Response.json({ message: 'Nama wajib diisi' }, { status: 400 });
-  }
-
+  if (!await requireAuth()) return unauthorized();
+  const { nama, gelar_jabatan, masa_jabatan, foto, motto, visi } = await request.json();
+  if (!nama) return Response.json({ message: 'Nama wajib diisi' }, { status: 400 });
   const item = await createPresident({ nama, gelar_jabatan, masa_jabatan, foto, motto, visi });
   return Response.json(item, { status: 201 });
 }

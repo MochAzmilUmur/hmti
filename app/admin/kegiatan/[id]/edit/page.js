@@ -27,10 +27,10 @@ export default async function EditKegiatanPage({ params }) {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Edit Kegiatan</h1>
-        <p className="text-sm text-gray-500 mt-1">{item.title}</p>
+        <h1 className="text-2xl font-bold text-ink">Edit Kegiatan</h1>
+        <p className="text-sm text-muted mt-1">{item.title}</p>
       </div>
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+      <div className="bg-paper rounded-xl shadow-card border border-rule p-6">
         <AdminForm
           fields={fields}
           initialData={initialData}

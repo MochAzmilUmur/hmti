@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-smoke:
+    name: Build & Smoke Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Build tanpa env database, sama seperti build di Vercel.
+      - name: Build
+        run: npm run build
+
+      - name: Start PostgreSQL (SSL)
+        run: |
+          mkdir -p /tmp/pgssl
+          openssl req -new -x509 -days 1 -nodes \
+            -out /tmp/pgssl/server.crt \
+            -keyout /tmp/pgssl/server.key \
+            -subj "/CN=localhost"
+          docker run -d --name ci-postgres \
+            -e POSTGRES_PASSWORD=test \
+            -e POSTGRES_DB=hmti \
+            -p 5432:5432 \
+            -v /tmp/pgssl:/pgssl \
+            postgres:15-alpine \
+            bash -c "chown postgres:postgres /pgssl/server.crt /pgssl/server.key && chmod 600 /pgssl/server.key && exec docker-entrypoint.sh postgres -c ssl=on -c ssl_cert_file=/pgssl/server.crt -c ssl_key_file=/pgssl/server.key"
+          for i in $(seq 1 30); do
+            if docker exec ci-postgres pg_isready -U postgres >/dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs ci-postgres
+          exit 1
+
+      - name: Smoke test
+        env:
+          DATABASE_URL: postgresql://postgres:test@127.0.0.1:5432/hmti
+          SESSION_SECRET: ci-session-secret
+        run: |
+          npm start > /tmp/app.log 2>&1 &
+          APP_PID=$!
+          trap "kill $APP_PID" EXIT
+
+          ready=0
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:3000/api/carousel >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != "1" ]; then
+            echo "Aplikasi gagal start"
+            cat /tmp/app.log
+            exit 1
+          fi
+
+          # User khusus CI, terpisah dari seed-admin.sql.
+          docker exec ci-postgres psql -U postgres -d hmti -c "CREATE EXTENSION IF NOT EXISTS pgcrypto; INSERT INTO public.users (nama, email, password, role) VALUES ('CI Admin', 'ci-admin@example.com', crypt('ci-password', gen_salt('bf', 10)), 'admin') ON CONFLICT (email) DO NOTHING;"
+          node scripts/smoke-test.mjs

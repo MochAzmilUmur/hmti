@@ -15,9 +15,9 @@ export default function TambahVisiMisiPage() {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Tambah Visi & Misi</h1>
+        <h1 className="text-2xl font-bold text-ink">Tambah Visi & Misi</h1>
       </div>
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+      <div className="bg-paper rounded-xl shadow-card border border-rule p-6">
         <AdminForm fields={fields} apiEndpoint="/api/visimisi" method="POST" redirectTo="/admin/visimisi" />
       </div>
     </div>

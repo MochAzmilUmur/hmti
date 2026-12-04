@@ -1,6 +1,7 @@
 import { unlink } from 'fs/promises';
 import { join } from 'path';
 import { getCarouselById, updateCarousel, deleteCarousel } from '../../../../lib/data/carousel';
+import { requireAuth, unauthorized } from '../../../../lib/auth';
 
 async function deleteFile(filePath) {
   if (filePath?.startsWith('/uploads/')) {
@@ -16,6 +17,7 @@ export async function GET(request, { params }) {
 }
 
 export async function PUT(request, { params }) {
+  if (!await requireAuth()) return unauthorized();
   const { id } = await params;
   const body = await request.json();
   const existing = await getCarouselById(id);
@@ -26,6 +28,7 @@ export async function PUT(request, { params }) {
 }
 
 export async function DELETE(request, { params }) {
+  if (!await requireAuth()) return unauthorized();
   const { id } = await params;
   const item = await getCarouselById(id);
   if (!item) return Response.json({ message: 'Tidak ditemukan' }, { status: 404 });
