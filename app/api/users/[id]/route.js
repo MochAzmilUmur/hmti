@@ -1,8 +1,10 @@
 import { getUserById, updateUser, deleteUser } from '../../../../lib/data/users';
-import { requireAuth, unauthorized } from '../../../../lib/auth';
+import { requireAuth, unauthorized, forbidden } from '../../../../lib/auth';
 
 export async function GET(request, { params }) {
-  if (!await requireAuth()) return unauthorized();
+  const session = await requireAuth();
+  if (!session) return unauthorized();
+  if (session.role !== 'admin') return forbidden();
   const { id } = await params;
   const item = await getUserById(id);
   if (!item) return Response.json({ message: 'Tidak ditemukan' }, { status: 404 });
@@ -10,7 +12,9 @@ export async function GET(request, { params }) {
 }
 
 export async function PUT(request, { params }) {
-  if (!await requireAuth()) return unauthorized();
+  const session = await requireAuth();
+  if (!session) return unauthorized();
+  if (session.role !== 'admin') return forbidden();
   const { id } = await params;
   const body = await request.json();
   const updated = await updateUser(id, body);
@@ -19,7 +23,9 @@ export async function PUT(request, { params }) {
 }
 
 export async function DELETE(request, { params }) {
-  if (!await requireAuth()) return unauthorized();
+  const session = await requireAuth();
+  if (!session) return unauthorized();
+  if (session.role !== 'admin') return forbidden();
   const { id } = await params;
   const success = await deleteUser(id);
   if (!success) return Response.json({ message: 'Tidak ditemukan' }, { status: 404 });

@@ -84,5 +84,5 @@ jobs:
           fi
 
           # User khusus CI, terpisah dari seed-admin.sql.
-          docker exec ci-postgres psql -U postgres -d hmti -c "CREATE EXTENSION IF NOT EXISTS pgcrypto; INSERT INTO public.users (nama, email, password, role) VALUES ('CI Admin', 'ci-admin@example.com', crypt('ci-password', gen_salt('bf', 10)), 'admin') ON CONFLICT (email) DO NOTHING;"
+          docker exec ci-postgres psql -U postgres -d hmti -c "CREATE EXTENSION IF NOT EXISTS pgcrypto; INSERT INTO public.users (nama, email, password, role) VALUES ('CI Admin', 'ci-admin@example.com', crypt('ci-password', gen_salt('bf', 10)), 'admin'), ('CI Editor', 'ci-editor@example.com', crypt('ci-password', gen_salt('bf', 10)), 'editor') ON CONFLICT (email) DO NOTHING;"
           node scripts/smoke-test.mjs

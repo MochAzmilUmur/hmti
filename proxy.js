@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
-
-const secret = new TextEncoder().encode(process.env.SESSION_SECRET || 'hmti-secret-key');
+if (!process.env.SESSION_SECRET) {
+  throw new Error("CRITICAL ERROR: SESSION_SECRET environment variable is missing!");
+}
+const secret = new TextEncoder().encode(process.env.SESSION_SECRET);
 
 export async function proxy(request) {
   const { pathname } = request.nextUrl;
