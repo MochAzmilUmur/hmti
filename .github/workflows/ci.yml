@@ -33,6 +33,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Re-encode gambar tidak butuh database.
+      - name: Image pipeline check
+        run: node --no-warnings scripts/image-check.mjs
+
       # Build tanpa env database, sama seperti build di Vercel.
       - name: Build
         run: npm run build

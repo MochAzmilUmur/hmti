@@ -1,8 +1,13 @@
 import '../styles/tokens.css';
 import '../styles/globals.css';
 import '../styles/base.css';
+import { Analytics } from "@vercel/analytics/next"
 
 export const metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL
+      || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000')
+  ),
   title: 'HMTI Polteksi - Himpunan Mahasiswa Teknologi Informasi',
   description:
     'Website resmi Himpunan Mahasiswa Teknologi Informasi (HMTI) Polteksi. Dapatkan informasi terbaru seputar kegiatan, galeri karya, dan program studi IT di Polteksi.',
@@ -21,7 +26,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="id">
-      <body>{children}</body>
+      <body>{children}
+                <Analytics />
+      </body>
     </html>
   );
 }

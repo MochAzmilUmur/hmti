@@ -72,6 +72,12 @@ export default async function AdminPengumumanPage() {
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
                       <Link
+                        href={`/pengumuman/${item.id}`}
+                        className="text-muted hover:text-brand font-medium transition-colors"
+                      >
+                        Lihat
+                      </Link>
+                      <Link
                         href={`/admin/pengumuman/${item.id}/edit`}
                         className="text-brand hover:text-brand-deep font-medium transition-colors"
                       >

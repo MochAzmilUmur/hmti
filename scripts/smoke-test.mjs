@@ -37,6 +37,13 @@ const editorLogin = await request(
 assert.equal(editorLogin.status, 200, 'login editor harus 200');
 const editor = editorLogin.cookie;
 
+for (const path of ['/pengumuman/1', '/kegiatan/1', '/galeri/1']) {
+  const page = await request('GET', path);
+  assert.equal(page.status, 200, `GET ${path} harus 200`);
+}
+const badId = await request('GET', '/pengumuman/abc');
+assert.equal(badId.status, 404, 'id bukan angka harus 404');
+
 const created = await request('POST', '/api/carousel', {
   image: '/ci.webp', judul: 'CI', subjudul: null, urutan: '', aktif: '0',
 }, { cookie: admin });

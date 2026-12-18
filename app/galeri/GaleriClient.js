@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Navbar from '../../components/Navbar';
 import WorkCard from '../../components/WorkCard';
+import Footer from '../../components/Footer';
 
 const CATEGORIES = ['Semua', 'Web Development', 'Mobile Development', 'IoT', 'Artificial Intelligence', 'Game Development'];
 
@@ -19,7 +20,7 @@ export default function GaleriClient({ works }) {
 
       {/* Header Section */}
       <section className="pt-24 pb-16 bg-brand-deep">
-        <div className="container mx-auto px-4 md:px-6 text-center text-brand-ink">
+        <div className="container mx-auto px-4 md:px-6 text-center text-brand-ink flex flex-col items-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 enter">Galeri Karya</h1>
           <p className="text-lg md:text-xl opacity-90 max-w-2xl mx-auto enter">
             Karya mahasiswa Teknologi Informasi Politeknik Semen Indonesia
@@ -64,12 +65,7 @@ export default function GaleriClient({ works }) {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-ink text-brand-ink py-12">
-        <div className="container mx-auto px-4 md:px-6 text-center opacity-70">
-          <p>&copy; 2024 Teknologi Informasi, Politeknik Semen Indonesia</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

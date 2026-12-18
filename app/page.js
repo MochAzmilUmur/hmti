@@ -8,6 +8,7 @@ import { getCarouselData } from '../lib/data/carousel';
 import KegiatanSection from '../components/KegiatanSection';
 import PengumumanSection from '../components/PengumumanSection';
 import CarouselSection from '../components/CarouselSection';
+import Footer from '../components/Footer';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,7 +36,7 @@ export default async function Home() {
         {/* About Section */}
         <section id="about" className="py-16 md:py-24 bg-paper-2">
           <div className="container mx-auto px-4 md:px-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-ink mb-12 enter enter-scroll relative after:content-[''] after:absolute after:bottom-[-10px] after:left-1/2 after:transform after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand after:rounded">
+            <h2 className="text-3xl md:text-4xl font-bold text-center text-ink mb-12 enter enter-scroll relative ">
               Himpunan Mahasiswa Teknologi Informasi
             </h2>
             <div className="flex flex-col md:flex-row gap-10 items-center">
@@ -69,7 +70,7 @@ export default async function Home() {
         {/* Vision & Mission Section */}
         <section id="vision" className="py-16 md:py-24 bg-paper">
           <div className="container mx-auto px-4 md:px-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-ink mb-12 enter enter-scroll relative after:content-[''] after:absolute after:bottom-[-10px] after:left-1/2 after:transform after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand after:rounded">
+            <h2 className="text-3xl md:text-4xl font-bold text-center text-ink mb-12 enter enter-scroll relative ">
               Visi dan Misi
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -103,9 +104,9 @@ export default async function Home() {
         </section>
 
         {/* President Section */}
-        <section id="president" className="py-16 md:py-24 bg-paper-2">
+        <section id="president" className="py-16  md:py-24 bg-paper-2">
           <div className="container mx-auto px-4 md:px-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-ink mb-12 enter enter-scroll relative after:content-[''] after:absolute after:bottom-[-10px] after:left-1/2 after:transform after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand after:rounded">
+            <h2 className="text-3xl md:text-4xl font-bold text-center text-ink mb-12 enter enter-scroll relative ">
               Presiden HMTI
             </h2>
             {presidents.length === 0 && (
@@ -149,7 +150,7 @@ export default async function Home() {
         {/* Lambang Section */}
         <section id="lambang" className="py-16 md:py-24 bg-paper-2">
           <div className="container mx-auto px-4 md:px-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-ink mb-12 enter enter-scroll relative after:content-[''] after:absolute after:bottom-[-10px] after:left-1/2 after:transform after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand after:rounded">
+            <h2 className="text-3xl md:text-4xl font-bold text-center text-ink mb-12 enter enter-scroll relative ">
               Lambang HMTI
             </h2>
             <div className="flex flex-col md:flex-row gap-10 items-start">
@@ -188,7 +189,7 @@ export default async function Home() {
         {/* Activities Section */}
         <section id="activities" className="py-16 md:py-24 bg-paper-2">
           <div className="container mx-auto px-4 md:px-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-ink mb-12 enter enter-scroll relative after:content-[''] after:absolute after:bottom-[-10px] after:left-1/2 after:transform after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand after:rounded">
+            <h2 className="text-3xl md:text-4xl font-bold text-center text-ink mb-12 enter enter-scroll relative ">
               Kegiatan Kami
             </h2>
             <KegiatanSection kegiatan={kegiatan} />
@@ -197,7 +198,7 @@ export default async function Home() {
         {/* Pengumuman Section */}
         <section id="pengumuman" className="py-16 md:py-24 bg-paper">
           <div className="container mx-auto px-4 md:px-6">
-            <h2 className="text-3xl md:text-4xl font-bold text-center text-ink mb-12 enter enter-scroll relative after:content-[''] after:absolute after:bottom-[-10px] after:left-1/2 after:transform after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand after:rounded">
+            <h2 className="text-3xl md:text-4xl font-bold text-center text-ink mb-12 enter enter-scroll relative">
               Pengumuman
             </h2>
             <PengumumanSection pengumuman={pengumuman} />
@@ -206,48 +207,7 @@ export default async function Home() {
 
       </main>
 
-      {/* Footer */}
-      <footer className="bg-ink text-brand-ink py-12">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-            <div>
-              <h3 className="text-xl font-semibold mb-4">HMTI Polteksi</h3>
-              <p className="text-brand-soft text-sm">Himpunan Mahasiswa Teknologi Informasi Politeknik Semen Indonesia</p>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold mb-4">Informasi Dan Media Sosial</h3>
-              <a href="https://www.instagram.com/hmti_polteksi/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-brand-soft hover:text-brand-ink transition-colors duration-300">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-                </svg>
-                <span>hmti_polteksi</span>
-              </a>
-              <div className="mt-2">
-                <a href="mailto:hmtipolteksi@gmail.com" className="inline-flex items-center gap-2 text-brand-soft hover:text-brand-soft transition-colors duration-300">
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                  </svg>
-                  <span className="text-sm">hmtipolteksi@gmail.com</span>
-                </a>
-              </div>
-              <p className="text-brand-soft text-sm mt-2">Telp: (0343) 123456</p>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold mb-4">Alamat</h3>
-              <p className="text-brand-soft text-sm">
-                Politeknik Semen Indonesia<br />
-                Jl. Kartini No.25 C, Kesemen, Sukorame, Kec. Gresik, Kabupaten Gresik, Jawa Timur
-              </p>
-            </div>
-          </div>
-          <div className="border-t border-rule-dark pt-8 text-center">
-            <p className="text-brand-soft text-sm">&copy; 2024 HMTI Polteksi</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

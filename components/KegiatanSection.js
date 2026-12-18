@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 
 const PER_PAGE = 6;
 
@@ -55,7 +56,8 @@ export default function KegiatanSection({ kegiatan }) {
       )}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {items.map((activity) => (
-          <article key={activity.id} className="bg-paper rounded-xl shadow-card overflow-hidden hover:shadow-lift transition-shadow duration-300">
+          <Link key={activity.id} href={`/kegiatan/${activity.id}`} className="block">
+          <article className="bg-paper rounded-xl shadow-card overflow-hidden hover:shadow-lift transition-shadow duration-300 h-full">
             <div className="h-48 overflow-hidden bg-paper-2">
               {activity.image ? (
                 <img src={activity.image} alt={activity.title} className="w-full h-full object-cover hover:scale-110 transition-transform duration-300" />
@@ -69,9 +71,10 @@ export default function KegiatanSection({ kegiatan }) {
             </div>
             <div className="p-6">
               <h3 className="text-xl font-semibold text-ink mb-3">{activity.title}</h3>
-              <p className="text-ink-2 text-justify">{activity.description}</p>
+              <p className="text-ink-2 text-justify line-clamp-3">{activity.description}</p>
             </div>
           </article>
+          </Link>
         ))}
       </div>
       <Pagination current={page} total={totalPages} onChange={setPage} />

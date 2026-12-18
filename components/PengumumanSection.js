@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 
 const PER_PAGE = 8;
 
@@ -56,7 +57,8 @@ export default function PengumumanSection({ pengumuman }) {
       )}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {items.map((item) => (
-          <article key={item.id} className="bg-paper rounded-2xl overflow-hidden shadow-card border border-rule hover:shadow-lift transition-shadow duration-300 flex flex-col">
+          <Link key={item.id} href={`/pengumuman/${item.id}`} className="block">
+          <article className="bg-paper rounded-2xl overflow-hidden shadow-card border border-rule hover:shadow-lift transition-shadow duration-300 flex flex-col h-full">
             <div className="w-full bg-paper-2" style={{ aspectRatio: '3/4', overflow: 'hidden' }}>
               {item.image ? (
                 <img
@@ -81,6 +83,7 @@ export default function PengumumanSection({ pengumuman }) {
               <p className="text-xs text-muted line-clamp-3 leading-relaxed mt-1">{item.content}</p>
             </div>
           </article>
+          </Link>
         ))}
       </div>
       <Pagination current={page} total={totalPages} onChange={setPage} />

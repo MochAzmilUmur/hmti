@@ -8,7 +8,11 @@ export const metadata = { title: 'Edit Pengumuman - Admin HMTI' };
 
 const fields = [
   { name: 'title', label: 'Judul Pengumuman', required: true, placeholder: 'Pendaftaran Anggota Baru...' },
-  { name: 'content', label: 'Isi Pengumuman', type: 'textarea', required: true, placeholder: 'Isi pengumuman...' },
+  {
+    name: 'content', label: 'Isi Pengumuman', type: 'textarea', required: true, rows: 14,
+    placeholder: 'Tulis isi pengumuman...\n\nPisahkan paragraf dengan satu baris kosong.',
+    hint: 'Teks ini tampil sebagai isi artikel. Pisahkan paragraf dengan satu baris kosong.',
+  },
   { name: 'date', label: 'Tanggal', type: 'date', required: true },
   { name: 'image', label: 'Gambar', type: 'image' },
   {
