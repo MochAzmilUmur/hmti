@@ -25,10 +25,10 @@ export default async function EditCarouselPage({ params }) {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Edit Slide Carousel</h1>
-        <p className="text-sm text-gray-500 mt-1">{item.judul || 'Slide ' + id}</p>
+        <h1 className="text-2xl font-bold text-ink">Edit Slide Carousel</h1>
+        <p className="text-sm text-muted mt-1">{item.judul || 'Slide ' + id}</p>
       </div>
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+      <div className="bg-paper rounded-xl shadow-card border border-rule p-6">
         <AdminForm
           fields={fields}
           initialData={{ ...item, urutan: String(item.urutan), aktif: String(item.aktif) }}

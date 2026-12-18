@@ -20,7 +20,7 @@ export default function DeleteButton({ id, apiPath = '/api/galeri' }) {
   return (
     <button
       onClick={handleDelete}
-      className="text-red-500 hover:text-red-700 font-medium transition-colors"
+      className="text-error hover:text-error font-medium transition-colors"
     >
       Hapus
     </button>

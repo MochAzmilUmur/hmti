@@ -16,8 +16,8 @@ const fields = [
 export default function TambahCarouselPage() {
   return (
     <div className="max-w-2xl space-y-6">
-      <div><h1 className="text-2xl font-bold text-gray-900">Tambah Slide Carousel</h1></div>
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+      <div><h1 className="text-2xl font-bold text-ink">Tambah Slide Carousel</h1></div>
+      <div className="bg-paper rounded-xl shadow-card border border-rule p-6">
         <AdminForm fields={fields} apiEndpoint="/api/carousel" method="POST" redirectTo="/admin/carousel" />
       </div>
     </div>

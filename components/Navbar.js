@@ -24,10 +24,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrollPosition > 50 ? 'bg-white shadow-md py-2' : 'py-4'}`}>
-      {scrollPosition <= 50 && (
-        <div className="absolute inset-0 pointer-events-none -z-10" style={{ background: 'linear-gradient(to right, rgba(255,255,255,0.35) 0%, transparent 60%)' }} />
-      )}
+    <nav className={`fixed w-full z-50 transition-colors duration-150 ${scrollPosition > 50 ? 'bg-paper shadow-card py-2' : 'py-4'}`}>
       <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
         <div className="flex items-center">
             <img 
@@ -45,8 +42,8 @@ const Navbar = () => {
               href="/" 
               className={`font-medium transition-colors ${
                 activePath === '/' 
-                  ? (scrollPosition > 50 ? 'text-blue-600' : 'text-blue-200') 
-                  : (scrollPosition > 50 ? 'text-gray-700 hover:text-blue-600' : 'text-white hover:text-blue-200')
+                  ? (scrollPosition > 50 ? 'text-brand' : 'text-brand-soft') 
+                  : (scrollPosition > 50 ? 'text-ink-2 hover:text-brand' : 'text-brand-ink hover:text-brand-soft')
               }`}
             >
               Beranda
@@ -57,8 +54,8 @@ const Navbar = () => {
               href="/galeri" 
               className={`font-medium transition-colors ${
                 activePath === '/galeri' 
-                  ? (scrollPosition > 50 ? 'text-blue-600' : 'text-blue-200') 
-                  : (scrollPosition > 50 ? 'text-gray-700 hover:text-blue-600' : 'text-white hover:text-blue-200')
+                  ? (scrollPosition > 50 ? 'text-brand' : 'text-brand-soft') 
+                  : (scrollPosition > 50 ? 'text-ink-2 hover:text-brand' : 'text-brand-ink hover:text-brand-soft')
               }`}
             >
               Galeri Karya
@@ -69,7 +66,7 @@ const Navbar = () => {
               href="https://smb.polteksi.ac.id/" 
               target="_blank"
               rel="noopener noreferrer"
-              className={`font-medium transition-colors ${scrollPosition > 50 ? 'text-gray-700 hover:text-blue-600' : 'text-white hover:text-blue-200'}`}
+              className={`font-medium transition-colors ${scrollPosition > 50 ? 'text-ink-2 hover:text-brand' : 'text-brand-ink hover:text-brand-soft'}`}
             >
               Informasi Pendaftaran Mahasiswa
             </a>
@@ -79,9 +76,11 @@ const Navbar = () => {
         {/* Mobile Menu Button */}
         <button 
           onClick={toggleMenu}
-          className={`md:hidden focus:outline-none ${scrollPosition > 50 ? 'text-blue-800' : 'text-white'}`}
+          aria-label={isMenuOpen ? 'Tutup menu' : 'Buka menu'}
+          aria-expanded={isMenuOpen}
+          className={`md:hidden ${scrollPosition > 50 ? 'text-brand-deep' : 'text-brand-ink'}`}
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {isMenuOpen ? (
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             ) : (
@@ -92,7 +91,7 @@ const Navbar = () => {
       </div>
       
       {/* Mobile Menu */}
-      <div className={`md:hidden bg-white shadow-lg transition-all duration-300 ease-in-out ${isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}`}>
+      <div className={`md:hidden absolute left-0 right-0 top-full bg-paper shadow-lift transition-[opacity,transform] duration-200 ease-out ${isMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2 pointer-events-none'}`}>
         <div className="container mx-auto px-4 py-3">
           <ul className="space-y-3">
             <li>
@@ -100,8 +99,8 @@ const Navbar = () => {
                 href="/" 
                 className={`block py-2 transition-colors ${
                   activePath === '/' 
-                    ? 'text-blue-600 font-semibold' 
-                    : 'text-gray-700 hover:text-blue-600'
+                    ? 'text-brand font-semibold' 
+                    : 'text-ink-2 hover:text-brand'
                 }`}
                 onClick={() => setIsMenuOpen(false)}
               >
@@ -113,8 +112,8 @@ const Navbar = () => {
                 href="/galeri" 
                 className={`block py-2 transition-colors ${
                   activePath === '/galeri' 
-                    ? 'text-blue-600 font-semibold' 
-                    : 'text-gray-700 hover:text-blue-600'
+                    ? 'text-brand font-semibold' 
+                    : 'text-ink-2 hover:text-brand'
                 }`}
                 onClick={() => setIsMenuOpen(false)}
               >
@@ -126,7 +125,7 @@ const Navbar = () => {
                 href="https://smb.polteksi.ac.id/" 
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block py-2 transition-colors text-gray-700 hover:text-blue-600"
+                className="block py-2 transition-colors text-ink-2 hover:text-brand"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Informasi Pendaftaran Mahasiswa
